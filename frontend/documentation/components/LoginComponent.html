@@ -1,0 +1,1276 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>frontend documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">frontend documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  LoginComponent</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/features/auth/login.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-login</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+</div>
+                        <div>    <code>NgIf</code>
+</div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-3">styles</td>
+                <td class="col-md-9"><code>
+      .auth-page {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        background: #f4f7fb;
+      }
+      .auth-card {
+        margin: auto;
+        width: min(440px, calc(100% - 48px));
+        background: #fff;
+        padding: 48px;
+        border-radius: 24px;
+        box-shadow: 0 24px 70px rgba(16, 37, 63, 0.12);
+      }
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        background: #102a43;
+        color: #fff;
+        border-radius: 13px;
+        font-weight: 800;
+      }
+      .eyebrow {
+        letter-spacing: 0.16em;
+        font-size: 11px;
+        font-weight: 800;
+        color: #59728d;
+        margin: 25px 0 12px;
+      }
+      .auth-card h1 {
+        font-size: 32px;
+        line-height: 1.08;
+        margin: 0 0 14px;
+        color: #102a43;
+      }
+      .muted {
+        color: #62748a;
+        line-height: 1.6;
+      }
+      .auth-card form {
+        display: grid;
+        gap: 17px;
+        margin-top: 28px;
+      }
+      label {
+        display: grid;
+        gap: 7px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #263c52;
+      }
+      input,
+      select,
+      textarea {
+        font: inherit;
+        border: 1px solid #d7e0ea;
+        border-radius: 10px;
+        padding: 12px 13px;
+        color: #17324d;
+        background: #fbfdff;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: 3px solid #d7ecff;
+        border-color: #4f9bd5;
+      }
+      .primary {
+        border: 0;
+        background: #1677b7;
+        color: #fff;
+        border-radius: 10px;
+        padding: 13px 18px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .primary:disabled {
+        opacity: 0.55;
+        cursor: wait;
+      }
+      .wide {
+        width: 100%;
+      }
+      .form-error {
+        color: #b13d4b;
+        font-size: 13px;
+        margin: 0;
+      }
+      .auth-footer {
+        font-size: 13px;
+        color: #62748a;
+        text-align: center;
+        margin: 22px 0 0;
+      }
+      .auth-footer a {
+        color: #1677b7;
+        font-weight: 800;
+      }
+      .auth-aside {
+        padding: 12%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: #102a43;
+        color: #fff;
+      }
+      .badge {
+        align-self: flex-start;
+        background: #214a69;
+        border: 1px solid #3c6c8d;
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .auth-aside h2 {
+        font-size: clamp(34px, 4vw, 62px);
+        line-height: 1.02;
+        max-width: 620px;
+        margin: 24px 0;
+      }
+      .auth-aside p {
+        max-width: 520px;
+        color: #bdd0df;
+        line-height: 1.7;
+      }
+      .aside-stat {
+        border-top: 1px solid #3b5c76;
+        margin-top: 70px;
+        padding-top: 20px;
+        display: flex;
+        gap: 15px;
+        align-items: baseline;
+      }
+      .aside-stat strong {
+        font-size: 42px;
+      }
+      .aside-stat span {
+        color: #bdd0df;
+      }
+      @media (max-width: 800px) {
+        .auth-page {
+          grid-template-columns: 1fr;
+        }
+        .auth-aside {
+          display: none;
+        }
+      }
+    </code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">template</td>
+                <td class="col-md-9"><pre class="line-numbers"><code class="language-html">&lt;main class&#x3D;&quot;auth-page&quot;&gt;   &lt;section class&#x3D;&quot;auth-card&quot;&gt;
+     &lt;div class&#x3D;&quot;brand-mark&quot;&gt;BC&lt;/div&gt;
+     &lt;p class&#x3D;&quot;eyebrow&quot;&gt;BRAINAGE CONNECT&lt;/p&gt;
+     &lt;h1&gt;Research intelligence, clearly organised.&lt;/h1&gt;
+     &lt;p class&#x3D;&quot;muted&quot;&gt;
+       Securely review neonatal imaging metadata, analysis histories and cohort insights.
+     &lt;/p&gt;
+     &lt;form (ngSubmit)&#x3D;&quot;submit()&quot; #form&#x3D;&quot;ngForm&quot;&gt;
+       &lt;label
+         &gt;Username&lt;input
+           name&#x3D;&quot;username&quot;
+           [(ngModel)]&#x3D;&quot;username&quot;
+           required
+           autocomplete&#x3D;&quot;username&quot; /&gt;&lt;/label
+       &gt;&lt;label
+         &gt;Password&lt;input
+           name&#x3D;&quot;password&quot;
+           [(ngModel)]&#x3D;&quot;password&quot;
+           required
+           type&#x3D;&quot;password&quot;
+           autocomplete&#x3D;&quot;current-password&quot;
+       /&gt;&lt;/label&gt;
+       &lt;p class&#x3D;&quot;form-error&quot; *ngIf&#x3D;&quot;error&quot;&gt;{{ error }}&lt;/p&gt;
+       &lt;button class&#x3D;&quot;primary wide&quot; [disabled]&#x3D;&quot;form.invalid || loading&quot;&gt;
+         {{ loading ? &#x27;Signing in…&#x27; : &#x27;Sign in&#x27; }}
+       &lt;/button&gt;
+     &lt;/form&gt;
+     &lt;p class&#x3D;&quot;auth-footer&quot;&gt;Need an account? &lt;a routerLink&#x3D;&quot;/register&quot;&gt;Request access&lt;/a&gt;&lt;/p&gt;
+   &lt;/section&gt;
+   &lt;aside class&#x3D;&quot;auth-aside&quot;&gt;
+     &lt;span class&#x3D;&quot;badge&quot;&gt;Research workspace&lt;/span&gt;
+     &lt;h2&gt;From sample records to defensible insight.&lt;/h2&gt;
+     &lt;p&gt;
+       Use one calm workspace for sample discovery, quality notes and precomputed brain-age
+       analyses.
+     &lt;/p&gt;
+     &lt;div class&#x3D;&quot;aside-stat&quot;&gt;
+       &lt;strong&gt;558&lt;/strong&gt;&lt;span&gt;indexed scan sessions in the CW1 dataset&lt;/span&gt;
+     &lt;/div&gt;
+   &lt;/aside&gt;
+ &lt;/main&gt;</code></pre></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+                                </li>
+                                <li>
+                                        <code>NgIf</code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#auth" >auth</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#error" >error</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#loading" >loading</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#password" >password</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#router" >router</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#username" >username</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#submit" >submit</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="submit"></a>
+                    <span class="name">
+                        <span ><b>submit</b></span>
+                        <a href="#submit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>submit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="214"
+                                    class="link-to-prism">src/app/features/auth/login.component.ts:214</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="auth"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>auth</b></span>
+                        <a href="#auth"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(AuthService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="208" class="link-to-prism">src/app/features/auth/login.component.ts:208</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="error"></a>
+                    <span class="name">
+                        <span ><b>error</b></span>
+                        <a href="#error"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="212" class="link-to-prism">src/app/features/auth/login.component.ts:212</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="213" class="link-to-prism">src/app/features/auth/login.component.ts:213</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="password"></a>
+                    <span class="name">
+                        <span ><b>password</b></span>
+                        <a href="#password"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="211" class="link-to-prism">src/app/features/auth/login.component.ts:211</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="router"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>router</b></span>
+                        <a href="#router"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Router)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="209" class="link-to-prism">src/app/features/auth/login.component.ts:209</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="username"></a>
+                    <span class="name">
+                        <span ><b>username</b></span>
+                        <a href="#username"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="210" class="link-to-prism">src/app/features/auth/login.component.ts:210</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { NgIf } from &#x27;@angular/common&#x27;;
+import { Component, inject } from &#x27;@angular/core&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { Router, RouterLink } from &#x27;@angular/router&#x27;;
+import { AuthService } from &#x27;../../core/services/auth.service&#x27;;
+@Component({
+  selector: &#x27;app-login&#x27;,
+  standalone: true,
+  imports: [FormsModule, RouterLink, NgIf],
+  template: &#x60; &lt;main class&#x3D;&quot;auth-page&quot;&gt;
+    &lt;section class&#x3D;&quot;auth-card&quot;&gt;
+      &lt;div class&#x3D;&quot;brand-mark&quot;&gt;BC&lt;/div&gt;
+      &lt;p class&#x3D;&quot;eyebrow&quot;&gt;BRAINAGE CONNECT&lt;/p&gt;
+      &lt;h1&gt;Research intelligence, clearly organised.&lt;/h1&gt;
+      &lt;p class&#x3D;&quot;muted&quot;&gt;
+        Securely review neonatal imaging metadata, analysis histories and cohort insights.
+      &lt;/p&gt;
+      &lt;form (ngSubmit)&#x3D;&quot;submit()&quot; #form&#x3D;&quot;ngForm&quot;&gt;
+        &lt;label
+          &gt;Username&lt;input
+            name&#x3D;&quot;username&quot;
+            [(ngModel)]&#x3D;&quot;username&quot;
+            required
+            autocomplete&#x3D;&quot;username&quot; /&gt;&lt;/label
+        &gt;&lt;label
+          &gt;Password&lt;input
+            name&#x3D;&quot;password&quot;
+            [(ngModel)]&#x3D;&quot;password&quot;
+            required
+            type&#x3D;&quot;password&quot;
+            autocomplete&#x3D;&quot;current-password&quot;
+        /&gt;&lt;/label&gt;
+        &lt;p class&#x3D;&quot;form-error&quot; *ngIf&#x3D;&quot;error&quot;&gt;{{ error }}&lt;/p&gt;
+        &lt;button class&#x3D;&quot;primary wide&quot; [disabled]&#x3D;&quot;form.invalid || loading&quot;&gt;
+          {{ loading ? &#x27;Signing in…&#x27; : &#x27;Sign in&#x27; }}
+        &lt;/button&gt;
+      &lt;/form&gt;
+      &lt;p class&#x3D;&quot;auth-footer&quot;&gt;Need an account? &lt;a routerLink&#x3D;&quot;/register&quot;&gt;Request access&lt;/a&gt;&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;aside class&#x3D;&quot;auth-aside&quot;&gt;
+      &lt;span class&#x3D;&quot;badge&quot;&gt;Research workspace&lt;/span&gt;
+      &lt;h2&gt;From sample records to defensible insight.&lt;/h2&gt;
+      &lt;p&gt;
+        Use one calm workspace for sample discovery, quality notes and precomputed brain-age
+        analyses.
+      &lt;/p&gt;
+      &lt;div class&#x3D;&quot;aside-stat&quot;&gt;
+        &lt;strong&gt;558&lt;/strong&gt;&lt;span&gt;indexed scan sessions in the CW1 dataset&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/aside&gt;
+  &lt;/main&gt;&#x60;,
+  styles: [
+    &#x60;
+      .auth-page {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        background: #f4f7fb;
+      }
+      .auth-card {
+        margin: auto;
+        width: min(440px, calc(100% - 48px));
+        background: #fff;
+        padding: 48px;
+        border-radius: 24px;
+        box-shadow: 0 24px 70px rgba(16, 37, 63, 0.12);
+      }
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        background: #102a43;
+        color: #fff;
+        border-radius: 13px;
+        font-weight: 800;
+      }
+      .eyebrow {
+        letter-spacing: 0.16em;
+        font-size: 11px;
+        font-weight: 800;
+        color: #59728d;
+        margin: 25px 0 12px;
+      }
+      .auth-card h1 {
+        font-size: 32px;
+        line-height: 1.08;
+        margin: 0 0 14px;
+        color: #102a43;
+      }
+      .muted {
+        color: #62748a;
+        line-height: 1.6;
+      }
+      .auth-card form {
+        display: grid;
+        gap: 17px;
+        margin-top: 28px;
+      }
+      label {
+        display: grid;
+        gap: 7px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #263c52;
+      }
+      input,
+      select,
+      textarea {
+        font: inherit;
+        border: 1px solid #d7e0ea;
+        border-radius: 10px;
+        padding: 12px 13px;
+        color: #17324d;
+        background: #fbfdff;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: 3px solid #d7ecff;
+        border-color: #4f9bd5;
+      }
+      .primary {
+        border: 0;
+        background: #1677b7;
+        color: #fff;
+        border-radius: 10px;
+        padding: 13px 18px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .primary:disabled {
+        opacity: 0.55;
+        cursor: wait;
+      }
+      .wide {
+        width: 100%;
+      }
+      .form-error {
+        color: #b13d4b;
+        font-size: 13px;
+        margin: 0;
+      }
+      .auth-footer {
+        font-size: 13px;
+        color: #62748a;
+        text-align: center;
+        margin: 22px 0 0;
+      }
+      .auth-footer a {
+        color: #1677b7;
+        font-weight: 800;
+      }
+      .auth-aside {
+        padding: 12%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: #102a43;
+        color: #fff;
+      }
+      .badge {
+        align-self: flex-start;
+        background: #214a69;
+        border: 1px solid #3c6c8d;
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .auth-aside h2 {
+        font-size: clamp(34px, 4vw, 62px);
+        line-height: 1.02;
+        max-width: 620px;
+        margin: 24px 0;
+      }
+      .auth-aside p {
+        max-width: 520px;
+        color: #bdd0df;
+        line-height: 1.7;
+      }
+      .aside-stat {
+        border-top: 1px solid #3b5c76;
+        margin-top: 70px;
+        padding-top: 20px;
+        display: flex;
+        gap: 15px;
+        align-items: baseline;
+      }
+      .aside-stat strong {
+        font-size: 42px;
+      }
+      .aside-stat span {
+        color: #bdd0df;
+      }
+      @media (max-width: 800px) {
+        .auth-page {
+          grid-template-columns: 1fr;
+        }
+        .auth-aside {
+          display: none;
+        }
+      }
+    &#x60;,
+  ],
+})
+export class LoginComponent {
+  private readonly auth &#x3D; inject(AuthService);
+  private readonly router &#x3D; inject(Router);
+  username &#x3D; &#x27;&#x27;;
+  password &#x3D; &#x27;&#x27;;
+  error &#x3D; &#x27;&#x27;;
+  loading &#x3D; false;
+  submit() {
+    this.loading &#x3D; true;
+    this.error &#x3D; &#x27;&#x27;;
+    this.auth.login(this.username, this.password).subscribe({
+      next: () &#x3D;&gt; this.router.navigate([&#x27;/dashboard&#x27;]),
+      error: (e) &#x3D;&gt; {
+        this.error &#x3D; e.error?.error?.message || &#x27;Sign in failed. Check your credentials.&#x27;;
+        this.loading &#x3D; false;
+      },
+    });
+  }
+}
+</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="styleData">
+            <pre class="line-numbers"><code class="language-scss">
+      .auth-page {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        background: #f4f7fb;
+      }
+      .auth-card {
+        margin: auto;
+        width: min(440px, calc(100% - 48px));
+        background: #fff;
+        padding: 48px;
+        border-radius: 24px;
+        box-shadow: 0 24px 70px rgba(16, 37, 63, 0.12);
+      }
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        background: #102a43;
+        color: #fff;
+        border-radius: 13px;
+        font-weight: 800;
+      }
+      .eyebrow {
+        letter-spacing: 0.16em;
+        font-size: 11px;
+        font-weight: 800;
+        color: #59728d;
+        margin: 25px 0 12px;
+      }
+      .auth-card h1 {
+        font-size: 32px;
+        line-height: 1.08;
+        margin: 0 0 14px;
+        color: #102a43;
+      }
+      .muted {
+        color: #62748a;
+        line-height: 1.6;
+      }
+      .auth-card form {
+        display: grid;
+        gap: 17px;
+        margin-top: 28px;
+      }
+      label {
+        display: grid;
+        gap: 7px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #263c52;
+      }
+      input,
+      select,
+      textarea {
+        font: inherit;
+        border: 1px solid #d7e0ea;
+        border-radius: 10px;
+        padding: 12px 13px;
+        color: #17324d;
+        background: #fbfdff;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: 3px solid #d7ecff;
+        border-color: #4f9bd5;
+      }
+      .primary {
+        border: 0;
+        background: #1677b7;
+        color: #fff;
+        border-radius: 10px;
+        padding: 13px 18px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .primary:disabled {
+        opacity: 0.55;
+        cursor: wait;
+      }
+      .wide {
+        width: 100%;
+      }
+      .form-error {
+        color: #b13d4b;
+        font-size: 13px;
+        margin: 0;
+      }
+      .auth-footer {
+        font-size: 13px;
+        color: #62748a;
+        text-align: center;
+        margin: 22px 0 0;
+      }
+      .auth-footer a {
+        color: #1677b7;
+        font-weight: 800;
+      }
+      .auth-aside {
+        padding: 12%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: #102a43;
+        color: #fff;
+      }
+      .badge {
+        align-self: flex-start;
+        background: #214a69;
+        border: 1px solid #3c6c8d;
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .auth-aside h2 {
+        font-size: clamp(34px, 4vw, 62px);
+        line-height: 1.02;
+        max-width: 620px;
+        margin: 24px 0;
+      }
+      .auth-aside p {
+        max-width: 520px;
+        color: #bdd0df;
+        line-height: 1.7;
+      }
+      .aside-stat {
+        border-top: 1px solid #3b5c76;
+        margin-top: 70px;
+        padding-top: 20px;
+        display: flex;
+        gap: 15px;
+        align-items: baseline;
+      }
+      .aside-stat strong {
+        font-size: 42px;
+      }
+      .aside-stat span {
+        color: #bdd0df;
+      }
+      @media (max-width: 800px) {
+        .auth-page {
+          grid-template-columns: 1fr;
+        }
+        .auth-aside {
+          display: none;
+        }
+      }
+    
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><main class="auth-page">   <section class="auth-card">     <div class="brand-mark">BC</div>     <p class="eyebrow">BRAINAGE CONNECT</p>     <h1>Research intelligence, clearly organised.</h1>     <p class="muted">       Securely review neonatal imaging metadata, analysis histories and cohort insights.     </p>     <form (ngSubmit)="submit()" #form="ngForm">       <label         >Username<input           name="username"           [(ngModel)]="username"           required           autocomplete="username" /></label       ><label         >Password<input           name="password"           [(ngModel)]="password"           required           type="password"           autocomplete="current-password"       /></label>       <p class="form-error" *ngIf="error">{{ error }}</p>       <button class="primary wide" [disabled]="form.invalid || loading">         {{ loading ? \'Signing in…\' : \'Sign in\' }}       </button>     </form>     <p class="auth-footer">Need an account? <a routerLink="/register">Request access</a></p>   </section>   <aside class="auth-aside">     <span class="badge">Research workspace</span>     <h2>From sample records to defensible insight.</h2>     <p>       Use one calm workspace for sample discovery, quality notes and precomputed brain-age       analyses.     </p>     <div class="aside-stat">       <strong>558</strong><span>indexed scan sessions in the CW1 dataset</span>     </div>   </aside> </main></div>'
+    var COMPONENTS = [{'name': 'AdminComponent', 'selector': 'app-admin'},{'name': 'AnalyticsComponent', 'selector': 'app-analytics'},{'name': 'App', 'selector': 'app-root'},{'name': 'DashboardComponent', 'selector': 'app-dashboard'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'SampleDetailComponent', 'selector': 'app-sample-detail'},{'name': 'SampleFormComponent', 'selector': 'app-sample-form'},{'name': 'SampleListComponent', 'selector': 'app-sample-list'},{'name': 'ShellComponent', 'selector': 'app-shell'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'LoginComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'LoginComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

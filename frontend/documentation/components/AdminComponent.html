@@ -1,0 +1,1178 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>frontend documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">frontend documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  AdminComponent</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/features/admin/admin.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-admin</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/common/DatePipe" target="_blank" >DatePipe</a></code>
+</div>
+                        <div>    <code>NgFor</code>
+</div>
+                        <div>    <code>NgIf</code>
+</div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-3">styles</td>
+                <td class="col-md-9"><code>
+      .page-head {
+        margin-bottom: 28px;
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        font-weight: 900;
+        color: #5f7d96;
+        margin: 0 0 8px;
+      }
+      .page-head h1 {
+        font-size: 34px;
+        margin: 0;
+        color: #102a43;
+      }
+      .muted {
+        color: #72869a;
+        margin: 8px 0 0;
+      }
+      .panel {
+        background: #fff;
+        border: 1px solid #e2eaf1;
+        border-radius: 15px;
+        padding: 22px;
+        box-shadow: 0 5px 18px rgba(24, 53, 78, 0.04);
+      }
+      .section-head h2 {
+        font-size: 18px;
+        margin: 0;
+        color: #17324d;
+      }
+      .section-head p {
+        font-size: 11px;
+        color: #8192a1;
+        margin: 5px 0 20px;
+      }
+      .table-wrap {
+        overflow: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 650px;
+      }
+      th {
+        text-align: left;
+        color: #8293a3;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        padding: 11px;
+        border-bottom: 1px solid #e5edf2;
+      }
+      td {
+        padding: 14px 11px;
+        border-bottom: 1px solid #edf2f6;
+        color: #456176;
+        font-size: 12px;
+      }
+      td strong,
+      td small {
+        display: block;
+      }
+      td small {
+        color: #8393a1;
+        margin-top: 4px;
+        font-size: 10px;
+      }
+      .role {
+        background: #edf6fb;
+        color: #277298;
+        padding: 5px 8px;
+        border-radius: 6px;
+        font-size: 10px;
+      }
+      .status {
+        font-size: 10px;
+        font-weight: 800;
+        padding: 5px 8px;
+        border-radius: 99px;
+      }
+      .status.active {
+        background: #e5f6ed;
+        color: #187653;
+      }
+      .status.inactive {
+        background: #fff2d8;
+        color: #956713;
+      }
+      .outline {
+        border: 1px solid #d7e0ea;
+        background: #fff;
+        color: #456176;
+        border-radius: 8px;
+        padding: 8px 10px;
+        font: inherit;
+        font-size: 11px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .outline:disabled {
+        opacity: 0.4;
+      }
+      .empty {
+        text-align: center;
+        padding: 28px;
+        color: #8293a3;
+        font-size: 12px;
+      }
+    </code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">template</td>
+                <td class="col-md-9"><pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;page-head&quot;&gt;     &lt;div&gt;
+       &lt;p class&#x3D;&quot;eyebrow&quot;&gt;ADMINISTRATION&lt;/p&gt;
+       &lt;h1&gt;Access control&lt;/h1&gt;
+       &lt;p class&#x3D;&quot;muted&quot;&gt;Approve accounts and maintain the research workspace roster.&lt;/p&gt;
+     &lt;/div&gt;
+   &lt;/div&gt;
+   &lt;section class&#x3D;&quot;panel&quot;&gt;
+     &lt;div class&#x3D;&quot;section-head&quot;&gt;
+       &lt;div&gt;
+         &lt;h2&gt;Users&lt;/h2&gt;
+         &lt;p&gt;{{ users.length }} accounts on this page&lt;/p&gt;
+       &lt;/div&gt;
+     &lt;/div&gt;
+     &lt;div class&#x3D;&quot;table-wrap&quot;&gt;
+       &lt;table&gt;
+         &lt;thead&gt;
+           &lt;tr&gt;
+             &lt;th&gt;User&lt;/th&gt;
+             &lt;th&gt;Role&lt;/th&gt;
+             &lt;th&gt;Status&lt;/th&gt;
+             &lt;th&gt;Created&lt;/th&gt;
+             &lt;th&gt;&lt;/th&gt;
+           &lt;/tr&gt;
+         &lt;/thead&gt;
+         &lt;tbody&gt;
+           &lt;tr *ngFor&#x3D;&quot;let user of users&quot;&gt;
+             &lt;td&gt;
+               &lt;strong&gt;{{ user.display_name }}&lt;/strong
+               &gt;&lt;small&gt;{{ user.username }}&lt;/small&gt;
+             &lt;/td&gt;
+             &lt;td&gt;
+               &lt;span class&#x3D;&quot;role&quot;&gt;{{ user.role }}&lt;/span&gt;
+             &lt;/td&gt;
+             &lt;td&gt;
+               &lt;span class&#x3D;&quot;status&quot; [class.active]&#x3D;&quot;user.active&quot; [class.inactive]&#x3D;&quot;!user.active&quot;&gt;{{
+                 user.active ? &#x27;Active&#x27; : &#x27;Pending / inactive&#x27;
+               }}&lt;/span&gt;
+             &lt;/td&gt;
+             &lt;td&gt;{{ user.created_at | date: &#x27;mediumDate&#x27; }}&lt;/td&gt;
+             &lt;td&gt;
+               &lt;button class&#x3D;&quot;outline&quot; [disabled]&#x3D;&quot;user._id &#x3D;&#x3D;&#x3D; currentId&quot; (click)&#x3D;&quot;toggle(user)&quot;&gt;
+                 {{ user.active ? &#x27;Deactivate&#x27; : &#x27;Activate&#x27; }}
+               &lt;/button&gt;
+             &lt;/td&gt;
+           &lt;/tr&gt;
+         &lt;/tbody&gt;
+       &lt;/table&gt;
+     &lt;/div&gt;
+     &lt;p class&#x3D;&quot;empty&quot; *ngIf&#x3D;&quot;!users.length&quot;&gt;No users available.&lt;/p&gt;
+   &lt;/section&gt;</code></pre></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/DatePipe" target="_blank" >DatePipe</a></code>
+                                </li>
+                                <li>
+                                        <code>NgFor</code>
+                                </li>
+                                <li>
+                                        <code>NgIf</code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#auth" >auth</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#service" >service</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#users" >users</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#toggle" >toggle</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Accessors</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--accessor" aria-hidden="true">A</span>
+                                <a href="#currentId" >currentId</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="182"
+                                    class="link-to-prism">src/app/features/admin/admin.component.ts:182</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="toggle"></a>
+                    <span class="name">
+                        <span ><b>toggle</b></span>
+                        <a href="#toggle"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>toggle(user: <a href="../interfaces/User.html" target="_self">User</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="185"
+                                    class="link-to-prism">src/app/features/admin/admin.component.ts:185</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>user</td>
+                                            <td>
+                                                            <code><a href="../interfaces/User.html" target="_self" >User</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="auth"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>auth</b></span>
+                        <a href="#auth"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(AuthService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="177" class="link-to-prism">src/app/features/admin/admin.component.ts:177</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="service"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>service</b></span>
+                        <a href="#service"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(AdminService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="176" class="link-to-prism">src/app/features/admin/admin.component.ts:176</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="users"></a>
+                    <span class="name">
+                        <span ><b>users</b></span>
+                        <a href="#users"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/User.html" target="_self" >User[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="178" class="link-to-prism">src/app/features/admin/admin.component.ts:178</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="currentId"></a>
+                        <span class="name"><b>currentId</b><a href="#currentId"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>currentId()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="179" class="link-to-prism">src/app/features/admin/admin.component.ts:179</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+</section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, inject } from &#x27;@angular/core&#x27;;
+import { DatePipe, NgFor, NgIf } from &#x27;@angular/common&#x27;;
+import { AdminService } from &#x27;../../core/services/admin.service&#x27;;
+import { AuthService } from &#x27;../../core/services/auth.service&#x27;;
+import { User } from &#x27;../../models/models&#x27;;
+@Component({
+  selector: &#x27;app-admin&#x27;,
+  standalone: true,
+  imports: [DatePipe, NgFor, NgIf],
+  template: &#x60; &lt;div class&#x3D;&quot;page-head&quot;&gt;
+      &lt;div&gt;
+        &lt;p class&#x3D;&quot;eyebrow&quot;&gt;ADMINISTRATION&lt;/p&gt;
+        &lt;h1&gt;Access control&lt;/h1&gt;
+        &lt;p class&#x3D;&quot;muted&quot;&gt;Approve accounts and maintain the research workspace roster.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;section class&#x3D;&quot;panel&quot;&gt;
+      &lt;div class&#x3D;&quot;section-head&quot;&gt;
+        &lt;div&gt;
+          &lt;h2&gt;Users&lt;/h2&gt;
+          &lt;p&gt;{{ users.length }} accounts on this page&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;table-wrap&quot;&gt;
+        &lt;table&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;
+              &lt;th&gt;User&lt;/th&gt;
+              &lt;th&gt;Role&lt;/th&gt;
+              &lt;th&gt;Status&lt;/th&gt;
+              &lt;th&gt;Created&lt;/th&gt;
+              &lt;th&gt;&lt;/th&gt;
+            &lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr *ngFor&#x3D;&quot;let user of users&quot;&gt;
+              &lt;td&gt;
+                &lt;strong&gt;{{ user.display_name }}&lt;/strong
+                &gt;&lt;small&gt;{{ user.username }}&lt;/small&gt;
+              &lt;/td&gt;
+              &lt;td&gt;
+                &lt;span class&#x3D;&quot;role&quot;&gt;{{ user.role }}&lt;/span&gt;
+              &lt;/td&gt;
+              &lt;td&gt;
+                &lt;span class&#x3D;&quot;status&quot; [class.active]&#x3D;&quot;user.active&quot; [class.inactive]&#x3D;&quot;!user.active&quot;&gt;{{
+                  user.active ? &#x27;Active&#x27; : &#x27;Pending / inactive&#x27;
+                }}&lt;/span&gt;
+              &lt;/td&gt;
+              &lt;td&gt;{{ user.created_at | date: &#x27;mediumDate&#x27; }}&lt;/td&gt;
+              &lt;td&gt;
+                &lt;button class&#x3D;&quot;outline&quot; [disabled]&#x3D;&quot;user._id &#x3D;&#x3D;&#x3D; currentId&quot; (click)&#x3D;&quot;toggle(user)&quot;&gt;
+                  {{ user.active ? &#x27;Deactivate&#x27; : &#x27;Activate&#x27; }}
+                &lt;/button&gt;
+              &lt;/td&gt;
+            &lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+      &lt;p class&#x3D;&quot;empty&quot; *ngIf&#x3D;&quot;!users.length&quot;&gt;No users available.&lt;/p&gt;
+    &lt;/section&gt;&#x60;,
+  styles: [
+    &#x60;
+      .page-head {
+        margin-bottom: 28px;
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        font-weight: 900;
+        color: #5f7d96;
+        margin: 0 0 8px;
+      }
+      .page-head h1 {
+        font-size: 34px;
+        margin: 0;
+        color: #102a43;
+      }
+      .muted {
+        color: #72869a;
+        margin: 8px 0 0;
+      }
+      .panel {
+        background: #fff;
+        border: 1px solid #e2eaf1;
+        border-radius: 15px;
+        padding: 22px;
+        box-shadow: 0 5px 18px rgba(24, 53, 78, 0.04);
+      }
+      .section-head h2 {
+        font-size: 18px;
+        margin: 0;
+        color: #17324d;
+      }
+      .section-head p {
+        font-size: 11px;
+        color: #8192a1;
+        margin: 5px 0 20px;
+      }
+      .table-wrap {
+        overflow: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 650px;
+      }
+      th {
+        text-align: left;
+        color: #8293a3;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        padding: 11px;
+        border-bottom: 1px solid #e5edf2;
+      }
+      td {
+        padding: 14px 11px;
+        border-bottom: 1px solid #edf2f6;
+        color: #456176;
+        font-size: 12px;
+      }
+      td strong,
+      td small {
+        display: block;
+      }
+      td small {
+        color: #8393a1;
+        margin-top: 4px;
+        font-size: 10px;
+      }
+      .role {
+        background: #edf6fb;
+        color: #277298;
+        padding: 5px 8px;
+        border-radius: 6px;
+        font-size: 10px;
+      }
+      .status {
+        font-size: 10px;
+        font-weight: 800;
+        padding: 5px 8px;
+        border-radius: 99px;
+      }
+      .status.active {
+        background: #e5f6ed;
+        color: #187653;
+      }
+      .status.inactive {
+        background: #fff2d8;
+        color: #956713;
+      }
+      .outline {
+        border: 1px solid #d7e0ea;
+        background: #fff;
+        color: #456176;
+        border-radius: 8px;
+        padding: 8px 10px;
+        font: inherit;
+        font-size: 11px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .outline:disabled {
+        opacity: 0.4;
+      }
+      .empty {
+        text-align: center;
+        padding: 28px;
+        color: #8293a3;
+        font-size: 12px;
+      }
+    &#x60;,
+  ],
+})
+export class AdminComponent {
+  private readonly service &#x3D; inject(AdminService);
+  private readonly auth &#x3D; inject(AuthService);
+  users: User[] &#x3D; [];
+  get currentId() {
+    return this.auth.user()?._id || &#x27;&#x27;;
+  }
+  ngOnInit() {
+    this.service.users().subscribe((r) &#x3D;&gt; (this.users &#x3D; r.data));
+  }
+  toggle(user: User) {
+    this.service.updateUser(user._id, { active: !user.active }).subscribe((r) &#x3D;&gt; {
+      user.active &#x3D; r.data.active;
+    });
+  }
+}
+</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="styleData">
+            <pre class="line-numbers"><code class="language-scss">
+      .page-head {
+        margin-bottom: 28px;
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        font-weight: 900;
+        color: #5f7d96;
+        margin: 0 0 8px;
+      }
+      .page-head h1 {
+        font-size: 34px;
+        margin: 0;
+        color: #102a43;
+      }
+      .muted {
+        color: #72869a;
+        margin: 8px 0 0;
+      }
+      .panel {
+        background: #fff;
+        border: 1px solid #e2eaf1;
+        border-radius: 15px;
+        padding: 22px;
+        box-shadow: 0 5px 18px rgba(24, 53, 78, 0.04);
+      }
+      .section-head h2 {
+        font-size: 18px;
+        margin: 0;
+        color: #17324d;
+      }
+      .section-head p {
+        font-size: 11px;
+        color: #8192a1;
+        margin: 5px 0 20px;
+      }
+      .table-wrap {
+        overflow: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 650px;
+      }
+      th {
+        text-align: left;
+        color: #8293a3;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        padding: 11px;
+        border-bottom: 1px solid #e5edf2;
+      }
+      td {
+        padding: 14px 11px;
+        border-bottom: 1px solid #edf2f6;
+        color: #456176;
+        font-size: 12px;
+      }
+      td strong,
+      td small {
+        display: block;
+      }
+      td small {
+        color: #8393a1;
+        margin-top: 4px;
+        font-size: 10px;
+      }
+      .role {
+        background: #edf6fb;
+        color: #277298;
+        padding: 5px 8px;
+        border-radius: 6px;
+        font-size: 10px;
+      }
+      .status {
+        font-size: 10px;
+        font-weight: 800;
+        padding: 5px 8px;
+        border-radius: 99px;
+      }
+      .status.active {
+        background: #e5f6ed;
+        color: #187653;
+      }
+      .status.inactive {
+        background: #fff2d8;
+        color: #956713;
+      }
+      .outline {
+        border: 1px solid #d7e0ea;
+        background: #fff;
+        color: #456176;
+        border-radius: 8px;
+        padding: 8px 10px;
+        font: inherit;
+        font-size: 11px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .outline:disabled {
+        opacity: 0.4;
+      }
+      .empty {
+        text-align: center;
+        padding: 28px;
+        color: #8293a3;
+        font-size: 12px;
+      }
+    
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="page-head">     <div>       <p class="eyebrow">ADMINISTRATION</p>       <h1>Access control</h1>       <p class="muted">Approve accounts and maintain the research workspace roster.</p>     </div>   </div>   <section class="panel">     <div class="section-head">       <div>         <h2>Users</h2>         <p>{{ users.length }} accounts on this page</p>       </div>     </div>     <div class="table-wrap">       <table>         <thead>           <tr>             <th>User</th>             <th>Role</th>             <th>Status</th>             <th>Created</th>             <th></th>           </tr>         </thead>         <tbody>           <tr *ngFor="let user of users">             <td>               <strong>{{ user.display_name }}</strong               ><small>{{ user.username }}</small>             </td>             <td>               <span class="role">{{ user.role }}</span>             </td>             <td>               <span class="status" [class.active]="user.active" [class.inactive]="!user.active">{{                 user.active ? \'Active\' : \'Pending / inactive\'               }}</span>             </td>             <td>{{ user.created_at | date: \'mediumDate\' }}</td>             <td>               <button class="outline" [disabled]="user._id === currentId" (click)="toggle(user)">                 {{ user.active ? \'Deactivate\' : \'Activate\' }}               </button>             </td>           </tr>         </tbody>       </table>     </div>     <p class="empty" *ngIf="!users.length">No users available.</p>   </section></div>'
+    var COMPONENTS = [{'name': 'AdminComponent', 'selector': 'app-admin'},{'name': 'AnalyticsComponent', 'selector': 'app-analytics'},{'name': 'App', 'selector': 'app-root'},{'name': 'DashboardComponent', 'selector': 'app-dashboard'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'SampleDetailComponent', 'selector': 'app-sample-detail'},{'name': 'SampleFormComponent', 'selector': 'app-sample-form'},{'name': 'SampleListComponent', 'selector': 'app-sample-list'},{'name': 'ShellComponent', 'selector': 'app-shell'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'AdminComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'AdminComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

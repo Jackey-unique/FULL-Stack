@@ -12,6 +12,8 @@ Python Flask + MongoDB research-data API, implemented from the project plan. The
 6. 双击 **STOP_PROJECT.cmd** 可停止登记的项目后台服务。
 7. 双击 **RUN_TESTS.cmd**：在临时数据库运行 Python 集成测试。测试不会修改真实数据或演示库。
 
+macOS 使用 Homebrew MongoDB 时，运行根目录的 `./START_PROJECT_MAC.sh` 或 `./START_DEMO_MAC.sh`。真实 API 默认地址为 http://127.0.0.1:5050，demo API 地址为 http://127.0.0.1:5001。详细步骤见 `docs/MACOS_SETUP.md`。
+
 运行所需环境已在此目录准备好：`.venv/` 是 Python 虚拟环境，`tools/` 是便携 MongoDB 和数据库工具。MongoDB 仅监听本机 27018 端口；API 仅监听本机。首次启动若被防火墙询问，不需要开放公网访问。
 
 ## Data and scientific boundaries

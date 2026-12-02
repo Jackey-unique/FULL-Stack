@@ -1,0 +1,1321 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>frontend documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">frontend documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  RegisterComponent</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/features/auth/register.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-register</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+</div>
+                        <div>    <code>NgIf</code>
+</div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-3">styles</td>
+                <td class="col-md-9"><code>
+      .auth-page {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        background: #f4f7fb;
+      }
+      .auth-card {
+        margin: auto;
+        width: min(440px, calc(100% - 48px));
+        background: #fff;
+        padding: 48px;
+        border-radius: 24px;
+        box-shadow: 0 24px 70px rgba(16, 37, 63, 0.12);
+      }
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        background: #102a43;
+        color: #fff;
+        border-radius: 13px;
+        font-weight: 800;
+      }
+      .eyebrow {
+        letter-spacing: 0.16em;
+        font-size: 11px;
+        font-weight: 800;
+        color: #59728d;
+        margin: 25px 0 12px;
+      }
+      .auth-card h1 {
+        font-size: 32px;
+        line-height: 1.08;
+        margin: 0 0 14px;
+        color: #102a43;
+      }
+      .muted {
+        color: #62748a;
+        line-height: 1.6;
+      }
+      .auth-card form {
+        display: grid;
+        gap: 14px;
+        margin-top: 26px;
+      }
+      label {
+        display: grid;
+        gap: 7px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #263c52;
+      }
+      input {
+        font: inherit;
+        border: 1px solid #d7e0ea;
+        border-radius: 10px;
+        padding: 12px 13px;
+        color: #17324d;
+        background: #fbfdff;
+      }
+      .primary {
+        border: 0;
+        background: #1677b7;
+        color: #fff;
+        border-radius: 10px;
+        padding: 13px 18px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .primary:disabled {
+        opacity: 0.55;
+      }
+      .wide {
+        width: 100%;
+      }
+      .form-error {
+        color: #b13d4b;
+        font-size: 13px;
+        margin: 0;
+      }
+      .success {
+        color: #167a5a;
+        font-size: 13px;
+      }
+      .auth-footer {
+        font-size: 13px;
+        color: #62748a;
+        text-align: center;
+        margin: 20px 0 0;
+      }
+      .auth-footer a {
+        color: #1677b7;
+        font-weight: 800;
+      }
+      .auth-aside {
+        padding: 12%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: #102a43;
+        color: #fff;
+      }
+      .badge {
+        align-self: flex-start;
+        background: #214a69;
+        border: 1px solid #3c6c8d;
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .auth-aside h2 {
+        font-size: clamp(34px, 4vw, 62px);
+        line-height: 1.02;
+        max-width: 620px;
+        margin: 24px 0;
+      }
+      .auth-aside p {
+        max-width: 520px;
+        color: #bdd0df;
+        line-height: 1.7;
+      }
+      @media (max-width: 800px) {
+        .auth-page {
+          grid-template-columns: 1fr;
+        }
+        .auth-aside {
+          display: none;
+        }
+      }
+    </code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">template</td>
+                <td class="col-md-9"><pre class="line-numbers"><code class="language-html">&lt;main class&#x3D;&quot;auth-page&quot;&gt;   &lt;section class&#x3D;&quot;auth-card&quot;&gt;
+     &lt;div class&#x3D;&quot;brand-mark&quot;&gt;BC&lt;/div&gt;
+     &lt;p class&#x3D;&quot;eyebrow&quot;&gt;REQUEST ACCESS&lt;/p&gt;
+     &lt;h1&gt;Create a researcher account.&lt;/h1&gt;
+     &lt;p class&#x3D;&quot;muted&quot;&gt;New accounts remain inactive until an administrator approves them.&lt;/p&gt;
+     &lt;form (ngSubmit)&#x3D;&quot;submit()&quot; #form&#x3D;&quot;ngForm&quot;&gt;
+       &lt;label
+         &gt;Username&lt;input name&#x3D;&quot;username&quot; [(ngModel)]&#x3D;&quot;username&quot; required minlength&#x3D;&quot;3&quot; /&gt;&lt;/label
+       &gt;&lt;label&gt;Display name&lt;input name&#x3D;&quot;display&quot; [(ngModel)]&#x3D;&quot;displayName&quot; required /&gt;&lt;/label
+       &gt;&lt;label
+         &gt;Password&lt;input
+           name&#x3D;&quot;password&quot;
+           [(ngModel)]&#x3D;&quot;password&quot;
+           required
+           minlength&#x3D;&quot;10&quot;
+           type&#x3D;&quot;password&quot; /&gt;&lt;/label
+       &gt;&lt;label
+         &gt;Confirm password&lt;input name&#x3D;&quot;confirm&quot; [(ngModel)]&#x3D;&quot;confirm&quot; required type&#x3D;&quot;password&quot;
+       /&gt;&lt;/label&gt;
+       &lt;p class&#x3D;&quot;form-error&quot; *ngIf&#x3D;&quot;error&quot;&gt;{{ error }}&lt;/p&gt;
+       &lt;p class&#x3D;&quot;success&quot; *ngIf&#x3D;&quot;success&quot;&gt;{{ success }}&lt;/p&gt;
+       &lt;button class&#x3D;&quot;primary wide&quot; [disabled]&#x3D;&quot;form.invalid || loading || password !&#x3D;&#x3D; confirm&quot;&gt;
+         {{ loading ? &#x27;Creating…&#x27; : &#x27;Create account&#x27; }}
+       &lt;/button&gt;
+     &lt;/form&gt;
+     &lt;p class&#x3D;&quot;auth-footer&quot;&gt;&lt;a routerLink&#x3D;&quot;/login&quot;&gt;Back to sign in&lt;/a&gt;&lt;/p&gt;
+   &lt;/section&gt;
+   &lt;aside class&#x3D;&quot;auth-aside&quot;&gt;
+     &lt;span class&#x3D;&quot;badge&quot;&gt;Controlled access&lt;/span&gt;
+     &lt;h2&gt;Good research starts with accountable data.&lt;/h2&gt;
+     &lt;p&gt;
+       Every account has a role, every edit has an author, and every private record respects its
+       visibility rules.
+     &lt;/p&gt;
+   &lt;/aside&gt;
+ &lt;/main&gt;</code></pre></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+                                </li>
+                                <li>
+                                        <code>NgIf</code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#auth" >auth</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#confirm" >confirm</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#displayName" >displayName</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#error" >error</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#loading" >loading</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#password" >password</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#router" >router</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#success" >success</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#username" >username</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#submit" >submit</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="submit"></a>
+                    <span class="name">
+                        <span ><b>submit</b></span>
+                        <a href="#submit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>submit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="193"
+                                    class="link-to-prism">src/app/features/auth/register.component.ts:193</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="auth"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>auth</b></span>
+                        <a href="#auth"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(AuthService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="184" class="link-to-prism">src/app/features/auth/register.component.ts:184</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="confirm"></a>
+                    <span class="name">
+                        <span ><b>confirm</b></span>
+                        <a href="#confirm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="189" class="link-to-prism">src/app/features/auth/register.component.ts:189</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="displayName"></a>
+                    <span class="name">
+                        <span ><b>displayName</b></span>
+                        <a href="#displayName"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="187" class="link-to-prism">src/app/features/auth/register.component.ts:187</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="error"></a>
+                    <span class="name">
+                        <span ><b>error</b></span>
+                        <a href="#error"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="190" class="link-to-prism">src/app/features/auth/register.component.ts:190</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="192" class="link-to-prism">src/app/features/auth/register.component.ts:192</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="password"></a>
+                    <span class="name">
+                        <span ><b>password</b></span>
+                        <a href="#password"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="188" class="link-to-prism">src/app/features/auth/register.component.ts:188</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="router"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>router</b></span>
+                        <a href="#router"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Router)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="185" class="link-to-prism">src/app/features/auth/register.component.ts:185</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="success"></a>
+                    <span class="name">
+                        <span ><b>success</b></span>
+                        <a href="#success"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="191" class="link-to-prism">src/app/features/auth/register.component.ts:191</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="username"></a>
+                    <span class="name">
+                        <span ><b>username</b></span>
+                        <a href="#username"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="186" class="link-to-prism">src/app/features/auth/register.component.ts:186</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { NgIf } from &#x27;@angular/common&#x27;;
+import { Component, inject } from &#x27;@angular/core&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { Router, RouterLink } from &#x27;@angular/router&#x27;;
+import { AuthService } from &#x27;../../core/services/auth.service&#x27;;
+@Component({
+  selector: &#x27;app-register&#x27;,
+  standalone: true,
+  imports: [FormsModule, RouterLink, NgIf],
+  template: &#x60; &lt;main class&#x3D;&quot;auth-page&quot;&gt;
+    &lt;section class&#x3D;&quot;auth-card&quot;&gt;
+      &lt;div class&#x3D;&quot;brand-mark&quot;&gt;BC&lt;/div&gt;
+      &lt;p class&#x3D;&quot;eyebrow&quot;&gt;REQUEST ACCESS&lt;/p&gt;
+      &lt;h1&gt;Create a researcher account.&lt;/h1&gt;
+      &lt;p class&#x3D;&quot;muted&quot;&gt;New accounts remain inactive until an administrator approves them.&lt;/p&gt;
+      &lt;form (ngSubmit)&#x3D;&quot;submit()&quot; #form&#x3D;&quot;ngForm&quot;&gt;
+        &lt;label
+          &gt;Username&lt;input name&#x3D;&quot;username&quot; [(ngModel)]&#x3D;&quot;username&quot; required minlength&#x3D;&quot;3&quot; /&gt;&lt;/label
+        &gt;&lt;label&gt;Display name&lt;input name&#x3D;&quot;display&quot; [(ngModel)]&#x3D;&quot;displayName&quot; required /&gt;&lt;/label
+        &gt;&lt;label
+          &gt;Password&lt;input
+            name&#x3D;&quot;password&quot;
+            [(ngModel)]&#x3D;&quot;password&quot;
+            required
+            minlength&#x3D;&quot;10&quot;
+            type&#x3D;&quot;password&quot; /&gt;&lt;/label
+        &gt;&lt;label
+          &gt;Confirm password&lt;input name&#x3D;&quot;confirm&quot; [(ngModel)]&#x3D;&quot;confirm&quot; required type&#x3D;&quot;password&quot;
+        /&gt;&lt;/label&gt;
+        &lt;p class&#x3D;&quot;form-error&quot; *ngIf&#x3D;&quot;error&quot;&gt;{{ error }}&lt;/p&gt;
+        &lt;p class&#x3D;&quot;success&quot; *ngIf&#x3D;&quot;success&quot;&gt;{{ success }}&lt;/p&gt;
+        &lt;button class&#x3D;&quot;primary wide&quot; [disabled]&#x3D;&quot;form.invalid || loading || password !&#x3D;&#x3D; confirm&quot;&gt;
+          {{ loading ? &#x27;Creating…&#x27; : &#x27;Create account&#x27; }}
+        &lt;/button&gt;
+      &lt;/form&gt;
+      &lt;p class&#x3D;&quot;auth-footer&quot;&gt;&lt;a routerLink&#x3D;&quot;/login&quot;&gt;Back to sign in&lt;/a&gt;&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;aside class&#x3D;&quot;auth-aside&quot;&gt;
+      &lt;span class&#x3D;&quot;badge&quot;&gt;Controlled access&lt;/span&gt;
+      &lt;h2&gt;Good research starts with accountable data.&lt;/h2&gt;
+      &lt;p&gt;
+        Every account has a role, every edit has an author, and every private record respects its
+        visibility rules.
+      &lt;/p&gt;
+    &lt;/aside&gt;
+  &lt;/main&gt;&#x60;,
+  styles: [
+    &#x60;
+      .auth-page {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        background: #f4f7fb;
+      }
+      .auth-card {
+        margin: auto;
+        width: min(440px, calc(100% - 48px));
+        background: #fff;
+        padding: 48px;
+        border-radius: 24px;
+        box-shadow: 0 24px 70px rgba(16, 37, 63, 0.12);
+      }
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        background: #102a43;
+        color: #fff;
+        border-radius: 13px;
+        font-weight: 800;
+      }
+      .eyebrow {
+        letter-spacing: 0.16em;
+        font-size: 11px;
+        font-weight: 800;
+        color: #59728d;
+        margin: 25px 0 12px;
+      }
+      .auth-card h1 {
+        font-size: 32px;
+        line-height: 1.08;
+        margin: 0 0 14px;
+        color: #102a43;
+      }
+      .muted {
+        color: #62748a;
+        line-height: 1.6;
+      }
+      .auth-card form {
+        display: grid;
+        gap: 14px;
+        margin-top: 26px;
+      }
+      label {
+        display: grid;
+        gap: 7px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #263c52;
+      }
+      input {
+        font: inherit;
+        border: 1px solid #d7e0ea;
+        border-radius: 10px;
+        padding: 12px 13px;
+        color: #17324d;
+        background: #fbfdff;
+      }
+      .primary {
+        border: 0;
+        background: #1677b7;
+        color: #fff;
+        border-radius: 10px;
+        padding: 13px 18px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .primary:disabled {
+        opacity: 0.55;
+      }
+      .wide {
+        width: 100%;
+      }
+      .form-error {
+        color: #b13d4b;
+        font-size: 13px;
+        margin: 0;
+      }
+      .success {
+        color: #167a5a;
+        font-size: 13px;
+      }
+      .auth-footer {
+        font-size: 13px;
+        color: #62748a;
+        text-align: center;
+        margin: 20px 0 0;
+      }
+      .auth-footer a {
+        color: #1677b7;
+        font-weight: 800;
+      }
+      .auth-aside {
+        padding: 12%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: #102a43;
+        color: #fff;
+      }
+      .badge {
+        align-self: flex-start;
+        background: #214a69;
+        border: 1px solid #3c6c8d;
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .auth-aside h2 {
+        font-size: clamp(34px, 4vw, 62px);
+        line-height: 1.02;
+        max-width: 620px;
+        margin: 24px 0;
+      }
+      .auth-aside p {
+        max-width: 520px;
+        color: #bdd0df;
+        line-height: 1.7;
+      }
+      @media (max-width: 800px) {
+        .auth-page {
+          grid-template-columns: 1fr;
+        }
+        .auth-aside {
+          display: none;
+        }
+      }
+    &#x60;,
+  ],
+})
+export class RegisterComponent {
+  private readonly auth &#x3D; inject(AuthService);
+  private readonly router &#x3D; inject(Router);
+  username &#x3D; &#x27;&#x27;;
+  displayName &#x3D; &#x27;&#x27;;
+  password &#x3D; &#x27;&#x27;;
+  confirm &#x3D; &#x27;&#x27;;
+  error &#x3D; &#x27;&#x27;;
+  success &#x3D; &#x27;&#x27;;
+  loading &#x3D; false;
+  submit() {
+    if (this.password !&#x3D;&#x3D; this.confirm) return;
+    this.loading &#x3D; true;
+    this.auth.register(this.username, this.displayName, this.password).subscribe({
+      next: () &#x3D;&gt; {
+        this.success &#x3D; &#x27;Account created. An administrator must approve it before you can sign in.&#x27;;
+        this.loading &#x3D; false;
+        setTimeout(() &#x3D;&gt; this.router.navigate([&#x27;/login&#x27;]), 2200);
+      },
+      error: (e) &#x3D;&gt; {
+        this.error &#x3D; e.error?.error?.message || &#x27;Unable to create account.&#x27;;
+        this.loading &#x3D; false;
+      },
+    });
+  }
+}
+</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="styleData">
+            <pre class="line-numbers"><code class="language-scss">
+      .auth-page {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        background: #f4f7fb;
+      }
+      .auth-card {
+        margin: auto;
+        width: min(440px, calc(100% - 48px));
+        background: #fff;
+        padding: 48px;
+        border-radius: 24px;
+        box-shadow: 0 24px 70px rgba(16, 37, 63, 0.12);
+      }
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        background: #102a43;
+        color: #fff;
+        border-radius: 13px;
+        font-weight: 800;
+      }
+      .eyebrow {
+        letter-spacing: 0.16em;
+        font-size: 11px;
+        font-weight: 800;
+        color: #59728d;
+        margin: 25px 0 12px;
+      }
+      .auth-card h1 {
+        font-size: 32px;
+        line-height: 1.08;
+        margin: 0 0 14px;
+        color: #102a43;
+      }
+      .muted {
+        color: #62748a;
+        line-height: 1.6;
+      }
+      .auth-card form {
+        display: grid;
+        gap: 14px;
+        margin-top: 26px;
+      }
+      label {
+        display: grid;
+        gap: 7px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #263c52;
+      }
+      input {
+        font: inherit;
+        border: 1px solid #d7e0ea;
+        border-radius: 10px;
+        padding: 12px 13px;
+        color: #17324d;
+        background: #fbfdff;
+      }
+      .primary {
+        border: 0;
+        background: #1677b7;
+        color: #fff;
+        border-radius: 10px;
+        padding: 13px 18px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .primary:disabled {
+        opacity: 0.55;
+      }
+      .wide {
+        width: 100%;
+      }
+      .form-error {
+        color: #b13d4b;
+        font-size: 13px;
+        margin: 0;
+      }
+      .success {
+        color: #167a5a;
+        font-size: 13px;
+      }
+      .auth-footer {
+        font-size: 13px;
+        color: #62748a;
+        text-align: center;
+        margin: 20px 0 0;
+      }
+      .auth-footer a {
+        color: #1677b7;
+        font-weight: 800;
+      }
+      .auth-aside {
+        padding: 12%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: #102a43;
+        color: #fff;
+      }
+      .badge {
+        align-self: flex-start;
+        background: #214a69;
+        border: 1px solid #3c6c8d;
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .auth-aside h2 {
+        font-size: clamp(34px, 4vw, 62px);
+        line-height: 1.02;
+        max-width: 620px;
+        margin: 24px 0;
+      }
+      .auth-aside p {
+        max-width: 520px;
+        color: #bdd0df;
+        line-height: 1.7;
+      }
+      @media (max-width: 800px) {
+        .auth-page {
+          grid-template-columns: 1fr;
+        }
+        .auth-aside {
+          display: none;
+        }
+      }
+    
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><main class="auth-page">   <section class="auth-card">     <div class="brand-mark">BC</div>     <p class="eyebrow">REQUEST ACCESS</p>     <h1>Create a researcher account.</h1>     <p class="muted">New accounts remain inactive until an administrator approves them.</p>     <form (ngSubmit)="submit()" #form="ngForm">       <label         >Username<input name="username" [(ngModel)]="username" required minlength="3" /></label       ><label>Display name<input name="display" [(ngModel)]="displayName" required /></label       ><label         >Password<input           name="password"           [(ngModel)]="password"           required           minlength="10"           type="password" /></label       ><label         >Confirm password<input name="confirm" [(ngModel)]="confirm" required type="password"       /></label>       <p class="form-error" *ngIf="error">{{ error }}</p>       <p class="success" *ngIf="success">{{ success }}</p>       <button class="primary wide" [disabled]="form.invalid || loading || password !== confirm">         {{ loading ? \'Creating…\' : \'Create account\' }}       </button>     </form>     <p class="auth-footer"><a routerLink="/login">Back to sign in</a></p>   </section>   <aside class="auth-aside">     <span class="badge">Controlled access</span>     <h2>Good research starts with accountable data.</h2>     <p>       Every account has a role, every edit has an author, and every private record respects its       visibility rules.     </p>   </aside> </main></div>'
+    var COMPONENTS = [{'name': 'AdminComponent', 'selector': 'app-admin'},{'name': 'AnalyticsComponent', 'selector': 'app-analytics'},{'name': 'App', 'selector': 'app-root'},{'name': 'DashboardComponent', 'selector': 'app-dashboard'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'SampleDetailComponent', 'selector': 'app-sample-detail'},{'name': 'SampleFormComponent', 'selector': 'app-sample-form'},{'name': 'SampleListComponent', 'selector': 'app-sample-list'},{'name': 'ShellComponent', 'selector': 'app-shell'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'RegisterComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'RegisterComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>
