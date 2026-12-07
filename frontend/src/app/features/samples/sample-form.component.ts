@@ -1,10 +1,12 @@
 import { NgIf } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { SampleService } from '../../core/services/sample.service';
 import { Sample } from '../../models/models';
+/** Creates or edits the permitted fields of a sample. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-sample-form',
   standalone: true,
   imports: [FormsModule, RouterLink, NgIf],

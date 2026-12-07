@@ -1,10 +1,12 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { NgFor, NgIf } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { SampleService } from '../../core/services/sample.service';
 import { Sample, SampleFilters } from '../../models/models';
+/** Manages sample search, filters, pagination and fetch states. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-sample-list',
   standalone: true,
   imports: [FormsModule, RouterLink, NgFor, NgIf],
@@ -21,16 +23,16 @@ import { Sample, SampleFilters } from '../../models/models';
         <span>⌕</span
         ><input
           [(ngModel)]="filters.q"
-          (keyup.enter)="load()"
+          (keyup.enter)="applyFilters()"
           placeholder="Search by sample code…"
         />
       </div>
-      <select [(ngModel)]="filters.modality" (change)="load()">
+      <select aria-label="Modality" [(ngModel)]="filters.modality" (change)="applyFilters()">
         <option value="">All modalities</option>
         <option value="dmri">dMRI</option>
         <option value="fmri">fMRI</option>
         <option value="both">Both</option></select
-      ><select [(ngModel)]="filters.status" (change)="load()">
+      ><select aria-label="Status" [(ngModel)]="filters.status" (change)="applyFilters()">
         <option value="">All statuses</option>
         <option value="registered">Registered</option>
         <option value="ready">Ready</option>
@@ -84,7 +86,8 @@ import { Sample, SampleFilters } from '../../models/models';
           </tbody>
         </table>
       </div>
-      <div class="empty" *ngIf="!loading && !samples.length">No samples match these filters.</div>
+      <p class="empty" role="alert" *ngIf="error">{{ error }}</p>
+      <div class="empty" *ngIf="!loading && !error && !samples.length">No samples match these filters.</div>
       <div class="loading" *ngIf="loading">Loading samples…</div>
       <div class="pager">
         <button class="outline" [disabled]="page <= 1" (click)="page--;load()">← Previous</button
@@ -309,11 +312,13 @@ export class SampleListComponent {
   pages = 0;
   total = 0;
   loading = false;
+  error = '';
   ngOnInit() {
     this.load();
   }
   load() {
     this.loading = true;
+    this.error = '';
     this.filters.page = this.page;
     this.service.list(this.filters).subscribe({
       next: (r) => {
@@ -322,12 +327,21 @@ export class SampleListComponent {
         this.total = r.pagination.total;
         this.loading = false;
       },
-      error: () => (this.loading = false),
+      error: () => {
+        this.samples = [];
+        this.pages = 0;
+        this.total = 0;
+        this.loading = false;
+        this.error = 'Could not load samples. Try refreshing the list.';
+      },
     });
+  }
+  applyFilters() {
+    this.page = 1;
+    this.load();
   }
   clear() {
     this.filters = { page: 1, page_size: 10, sort: 'sample_code', order: 'asc' };
-    this.page = 1;
-    this.load();
+    this.applyFilters();
   }
 }

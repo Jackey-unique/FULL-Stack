@@ -1,9 +1,11 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { DatePipe, NgFor, NgIf } from '@angular/common';
 import { AdminService } from '../../core/services/admin.service';
 import { AuthService } from '../../core/services/auth.service';
 import { User } from '../../models/models';
+/** Lists accounts and changes researcher activation. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-admin',
   standalone: true,
   imports: [DatePipe, NgFor, NgIf],

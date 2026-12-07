@@ -1,0 +1,15 @@
+# Treat generated binary deliverables as binary so CRLF conversion never corrupts them.
+*.pdf  -text
+*.zip  -text
+*.xlsx -text
+*.docx -text
+*.mp4  -text
+*.png  -text
+*.jpg  -text
+*.jpeg -text
+*.gif  -text
+*.ico  -text
+*.woff -text
+*.woff2 -text
+*.ttf -text
+*.eot  -text

@@ -5,11 +5,11 @@ Angular 22 front end for COM661 CW2. It consumes the BrainAge Connect CW1 API an
 ## Run locally
 
 ```bash
-npm install
+npm ci
 npm start
 ```
 
-Start the synthetic CW1 API from the project root with `START_DEMO.cmd` on Windows or `START_DEMO_MAC.sh` on macOS. The development API URL is `http://127.0.0.1:5001/api/v1`. Production builds use the relative path `/api/v1` from `src/environments/environment.prod.ts`. macOS setup details are in `docs/MACOS_SETUP.md`.
+Use Node.js 24 and npm 11. From the original project root, start the synthetic CW1 API with `START_DEMO.cmd` on Windows or `START_DEMO_MAC.sh` on macOS. The API uses the separately supplied CW1 Flask and MongoDB project. The development API URL is `http://127.0.0.1:5001/api/v1`. Open `http://127.0.0.1:4200` for Angular. In production, serve the Angular app and proxy `/api/v1` to the API on the same origin. Configure the host to return Angular's `index.html` for client-side routes.
 
 ## Features
 
@@ -31,9 +31,4 @@ npm run docs
 
 The test command uses Vitest through the Angular CLI. `npm run docs` generates the Compodoc site in `documentation/`.
 
-The coursework archive must include `package.json` and `package-lock.json` and must exclude `node_modules`, `dist` and local logs. The prepared archive is generated from the project root with:
-
-```bash
-cd frontend
-zip -qr ../submission/BrainAgeConnect_CW2_Frontend.zip . -x 'node_modules/*' 'dist/*' '.angular/*' '*.log'
-```
+The coursework archive contains the Angular source, dependency lockfile and generated Compodoc site. Open `documentation/index.html` for the component and service reference.

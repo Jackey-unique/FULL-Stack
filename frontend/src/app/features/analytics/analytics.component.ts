@@ -1,9 +1,11 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { DecimalPipe, NgFor, NgIf } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AnalyticsService } from '../../core/services/analytics.service';
 import { CohortRow, ComparisonRow, MaturityRow } from '../../models/models';
+/** Displays descriptive cohort and maturity results and exports CSV. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-analytics',
   standalone: true,
   imports: [FormsModule, NgFor, NgIf, DecimalPipe],
@@ -17,10 +19,10 @@ import { CohortRow, ComparisonRow, MaturityRow } from '../../models/models';
     </div>
     <section class="panel filter-panel">
       <div>
-        <label>Method<input [(ngModel)]="method" placeholder="Any method" /></label>
+        <label>Maturity method<input [(ngModel)]="method" placeholder="Any method" /></label>
       </div>
       <div>
-        <label>Model version<input [(ngModel)]="version" placeholder="Any version" /></label>
+        <label>Maturity model version<input [(ngModel)]="version" placeholder="Any version" /></label>
       </div>
       <button class="primary" (click)="load()">Apply filters</button>
     </section>

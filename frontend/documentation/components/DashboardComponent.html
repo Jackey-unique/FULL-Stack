@@ -147,9 +147,21 @@
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Displays aggregate sample and imaging modality counts.</p>
+
+    </p>
 
 
 
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
 
 <section data-compodoc="block-metadata">
     <h3>Metadata</h3>
@@ -158,7 +170,7 @@
 
             <tr>
                 <td class="col-md-3">changeDetection</td>
-                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.Eager</code></td>
             </tr>
 
 
@@ -641,8 +653,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="313"
-                                    class="link-to-prism">src/app/features/dashboard/dashboard.component.ts:313</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="315"
+                                    class="link-to-prism">src/app/features/dashboard/dashboard.component.ts:315</a></div>
                         </td>
                     </tr>
 
@@ -708,8 +720,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="310"
-                                    class="link-to-prism">src/app/features/dashboard/dashboard.component.ts:310</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="312"
+                                    class="link-to-prism">src/app/features/dashboard/dashboard.component.ts:312</a></div>
                         </td>
                     </tr>
 
@@ -775,8 +787,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="303"
-                                    class="link-to-prism">src/app/features/dashboard/dashboard.component.ts:303</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="305"
+                                    class="link-to-prism">src/app/features/dashboard/dashboard.component.ts:305</a></div>
                         </td>
                     </tr>
 
@@ -812,8 +824,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="307"
-                                    class="link-to-prism">src/app/features/dashboard/dashboard.component.ts:307</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="309"
+                                    class="link-to-prism">src/app/features/dashboard/dashboard.component.ts:309</a></div>
                         </td>
                     </tr>
 
@@ -892,7 +904,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="296" class="link-to-prism">src/app/features/dashboard/dashboard.component.ts:296</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="298" class="link-to-prism">src/app/features/dashboard/dashboard.component.ts:298</a></div>
                         </td>
                     </tr>
 
@@ -925,7 +937,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="297" class="link-to-prism">src/app/features/dashboard/dashboard.component.ts:297</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="299" class="link-to-prism">src/app/features/dashboard/dashboard.component.ts:299</a></div>
                         </td>
                     </tr>
 
@@ -956,7 +968,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="299" class="link-to-prism">src/app/features/dashboard/dashboard.component.ts:299</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="301" class="link-to-prism">src/app/features/dashboard/dashboard.component.ts:301</a></div>
                         </td>
                     </tr>
 
@@ -987,7 +999,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="298" class="link-to-prism">src/app/features/dashboard/dashboard.component.ts:298</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="300" class="link-to-prism">src/app/features/dashboard/dashboard.component.ts:300</a></div>
                         </td>
                     </tr>
 
@@ -1016,7 +1028,7 @@
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="300" class="link-to-prism">src/app/features/dashboard/dashboard.component.ts:300</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="302" class="link-to-prism">src/app/features/dashboard/dashboard.component.ts:302</a></div>
                                 </td>
                             </tr>
 
@@ -1027,13 +1039,15 @@
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, inject } from &#x27;@angular/core&#x27;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { ChangeDetectionStrategy, Component, inject } from &#x27;@angular/core&#x27;;
 import { NgFor, NgIf } from &#x27;@angular/common&#x27;;
 import { RouterLink } from &#x27;@angular/router&#x27;;
 import { AnalyticsService } from &#x27;../../core/services/analytics.service&#x27;;
 import { AuthService } from &#x27;../../core/services/auth.service&#x27;;
 import { Overview, CohortRow } from &#x27;../../models/models&#x27;;
+/** Displays aggregate sample and imaging modality counts. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: &#x27;app-dashboard&#x27;,
   standalone: true,
   imports: [RouterLink, NgFor, NgIf],

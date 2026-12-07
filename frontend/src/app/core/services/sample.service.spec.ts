@@ -23,7 +23,9 @@ describe('SampleService', () => {
     expect(request.request.method).toBe('GET');
     expect(request.request.params.get('q')).toBe('CC');
     expect(request.request.params.get('modality')).toBe('both');
+    expect(request.request.params.get('status')).toBe('ready');
     expect(request.request.params.get('page')).toBe('2');
+    expect(request.request.params.get('page_size')).toBe('10');
     request.flush({ data: [], pagination: { page: 2, page_size: 10, pages: 2, total: 0 } });
     http.verify();
   });
@@ -51,6 +53,14 @@ describe('SampleService', () => {
     );
     expect(analysisRequest.request.method).toBe('PATCH');
     analysisRequest.flush({ data: { _id: 'analysis-id', estimated_age_weeks: 42 } });
+    http.verify();
+  });
+
+  it('uses DELETE to remove a sample by ID', () => {
+    service.remove('sample-id').subscribe();
+    const request = http.expectOne((request) => request.url.endsWith('/samples/sample-id'));
+    expect(request.request.method).toBe('DELETE');
+    request.flush(null, { status: 204, statusText: 'No Content' });
     http.verify();
   });
 });

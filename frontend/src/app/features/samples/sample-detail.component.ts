@@ -1,10 +1,12 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { DatePipe, NgFor, NgIf } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { SampleService } from '../../core/services/sample.service';
 import { Analysis, Note, Sample } from '../../models/models';
+/** Displays sample metadata, research notes and supplied analyses. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-sample-detail',
   standalone: true,
   imports: [FormsModule, RouterLink, DatePipe, NgFor, NgIf],

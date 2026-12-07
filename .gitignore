@@ -9,3 +9,9 @@ exports/local/
 submission/
 docs/LOCAL_ACCESS.txt
 *.log
+
+# Large binary recordings (kept locally, not pushed to GitHub)
+cw2/*.mp4
+cw2/*.mov
+cw2/*.mkv
+*.mp4

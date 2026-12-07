@@ -1,0 +1,25 @@
+
+> frontend@0.0.0 test
+> ng test --watch=false --reporters=verbose
+
+> Building...
+√ Building...
+Application bundle generation complete. [1.791 seconds] - 2026-12-06T16:17:00.250Z
+
+
+ RUN  v5.1.2 C:/Users/18712/Desktop/full-stack-full/FULL-Stack/frontend
+
+ ✓ |frontend| src/app/core/services/admin.service.spec.ts > AdminService > uses PUT to change account activation 31ms
+ ✓ |frontend| src/app/core/services/sample.service.spec.ts > SampleService > serialises search, filters and pagination into the API query 29ms
+ ✓ |frontend| src/app/core/services/sample.service.spec.ts > SampleService > uses PATCH for a partial sample edit 6ms
+ ✓ |frontend| src/app/core/services/sample.service.spec.ts > SampleService > uses PATCH for note and analysis edits 4ms
+ ✓ |frontend| src/app/core/services/sample.service.spec.ts > SampleService > uses DELETE to remove a sample by ID 4ms
+ ✓ |frontend| src/app/core/guards/auth.guard.spec.ts > authGuard > redirects unauthenticated users to login 32ms
+ ✓ |frontend| src/app/core/services/auth.service.spec.ts > AuthService > stores the access token and user after login 34ms
+ ✓ |frontend| src/app/app.spec.ts > App > creates 79ms
+
+ Test Files  5 passed (5)
+      Tests  8 passed (8)
+   Start at  00:17:00
+   Duration  2.16s (environment 61%, setup 27%, transform 5%, import 4%, tests 3%, worker 1%)
+

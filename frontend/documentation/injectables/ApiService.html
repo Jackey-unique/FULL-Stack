@@ -148,6 +148,13 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Wraps Angular HttpClient and applies the configured CW1 API base URL.</p>
+
+            </p>
 
 
         <section data-compodoc="block-metadata">
@@ -267,8 +274,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="31"
-                                    class="link-to-prism">src/app/core/services/api.service.ts:31</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="73"
+                                    class="link-to-prism">src/app/core/services/api.service.ts:73</a></div>
                         </td>
                     </tr>
 
@@ -283,6 +290,8 @@
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Deletes the specified resource.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -293,6 +302,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -307,6 +317,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Target API resource.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -316,7 +330,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>Observable that completes after the API responds.</p>
+
                             </div>
                 </td>
             </tr>
@@ -342,8 +357,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="16"
-                                    class="link-to-prism">src/app/core/services/api.service.ts:16</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="29"
+                                    class="link-to-prism">src/app/core/services/api.service.ts:29</a></div>
                         </td>
                     </tr>
 
@@ -358,6 +373,8 @@
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Fetches a JSON resource.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -368,6 +385,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -382,6 +400,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Resource path relative to the API base.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>params</td>
@@ -394,6 +416,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Optional filters, sorting or pagination.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -403,7 +429,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>Observable of the decoded response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -429,14 +456,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="19"
-                                    class="link-to-prism">src/app/core/services/api.service.ts:19</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="38"
+                                    class="link-to-prism">src/app/core/services/api.service.ts:38</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Fetches an export as binary data.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -447,6 +476,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -461,6 +491,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Export resource path.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>params</td>
@@ -473,6 +507,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Optional format and filters.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -482,7 +520,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>Observable of the downloaded Blob.</p>
+
                             </div>
                 </td>
             </tr>
@@ -508,14 +547,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="8"
-                                    class="link-to-prism">src/app/core/services/api.service.ts:8</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="15"
+                                    class="link-to-prism">src/app/core/services/api.service.ts:15</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Converts populated filter values into immutable Angular query parameters.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -526,6 +567,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -540,6 +582,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Filter names and scalar values.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -549,7 +595,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>Query parameters with blank values omitted.</p>
+
                             </div>
                 </td>
             </tr>
@@ -575,8 +622,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="25"
-                                    class="link-to-prism">src/app/core/services/api.service.ts:25</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="56"
+                                    class="link-to-prism">src/app/core/services/api.service.ts:56</a></div>
                         </td>
                     </tr>
 
@@ -591,6 +638,8 @@
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Sends a partial update to a resource.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -601,6 +650,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -615,6 +665,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Target API resource.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>body</td>
@@ -627,6 +681,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>JSON payload accepted by the endpoint.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -636,7 +694,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>Observable of the decoded response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -662,8 +721,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="22"
-                                    class="link-to-prism">src/app/core/services/api.service.ts:22</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="47"
+                                    class="link-to-prism">src/app/core/services/api.service.ts:47</a></div>
                         </td>
                     </tr>
 
@@ -678,6 +737,8 @@
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Creates a resource or submits an action.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -688,6 +749,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -702,6 +764,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Target API resource.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>body</td>
@@ -714,6 +780,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>JSON payload accepted by the endpoint.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -723,7 +793,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>Observable of the decoded response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -749,8 +820,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="28"
-                                    class="link-to-prism">src/app/core/services/api.service.ts:28</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="65"
+                                    class="link-to-prism">src/app/core/services/api.service.ts:65</a></div>
                         </td>
                     </tr>
 
@@ -765,6 +836,8 @@
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Sends an update to a route that accepts PUT.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -775,6 +848,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -789,6 +863,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Target API resource.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>body</td>
@@ -801,6 +879,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>JSON payload accepted by the endpoint.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -810,7 +892,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>Observable of the decoded response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -848,10 +931,16 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="7" class="link-to-prism">src/app/core/services/api.service.ts:7</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="9" class="link-to-prism">src/app/core/services/api.service.ts:9</a></div>
                         </td>
                     </tr>
 
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>API prefix selected by the active Angular build configuration.</p>
+</div>
+                </td>
+            </tr>
 
         </tbody>
     </table>
@@ -881,7 +970,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="6" class="link-to-prism">src/app/core/services/api.service.ts:6</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="7" class="link-to-prism">src/app/core/services/api.service.ts:7</a></div>
                         </td>
                     </tr>
 
@@ -897,10 +986,17 @@
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable, inject } from &#x27;@angular/core&#x27;;
 import { HttpClient, HttpParams } from &#x27;@angular/common/http&#x27;;
 import { environment } from &#x27;../../../environments/environment&#x27;;
+/** Wraps Angular HttpClient and applies the configured CW1 API base URL. */
 @Injectable({ providedIn: &#x27;root&#x27; })
 export class ApiService {
   private readonly http &#x3D; inject(HttpClient);
+  /** API prefix selected by the active Angular build configuration. */
   readonly baseUrl &#x3D; environment.apiUrl;
+  /**
+   * Converts populated filter values into immutable Angular query parameters.
+   * @param values Filter names and scalar values.
+   * @returns Query parameters with blank values omitted.
+   */
   params(values: Record&lt;string, unknown&gt;): HttpParams {
     let params &#x3D; new HttpParams();
     Object.entries(values).forEach(([key, value]) &#x3D;&gt; {
@@ -909,21 +1005,56 @@ export class ApiService {
     });
     return params;
   }
+  /**
+   * Fetches a JSON resource.
+   * @param path Resource path relative to the API base.
+   * @param params Optional filters, sorting or pagination.
+   * @returns Observable of the decoded response.
+   */
   get&lt;T&gt;(path: string, params?: HttpParams) {
     return this.http.get&lt;T&gt;(&#x60;${this.baseUrl}${path}&#x60;, { params });
   }
+  /**
+   * Fetches an export as binary data.
+   * @param path Export resource path.
+   * @param params Optional format and filters.
+   * @returns Observable of the downloaded Blob.
+   */
   getBlob(path: string, params?: HttpParams) {
     return this.http.get(&#x60;${this.baseUrl}${path}&#x60;, { params, responseType: &#x27;blob&#x27; });
   }
+  /**
+   * Creates a resource or submits an action.
+   * @param path Target API resource.
+   * @param body JSON payload accepted by the endpoint.
+   * @returns Observable of the decoded response.
+   */
   post&lt;T&gt;(path: string, body: unknown) {
     return this.http.post&lt;T&gt;(&#x60;${this.baseUrl}${path}&#x60;, body);
   }
+  /**
+   * Sends a partial update to a resource.
+   * @param path Target API resource.
+   * @param body JSON payload accepted by the endpoint.
+   * @returns Observable of the decoded response.
+   */
   patch&lt;T&gt;(path: string, body: unknown) {
     return this.http.patch&lt;T&gt;(&#x60;${this.baseUrl}${path}&#x60;, body);
   }
+  /**
+   * Sends an update to a route that accepts PUT.
+   * @param path Target API resource.
+   * @param body JSON payload accepted by the endpoint.
+   * @returns Observable of the decoded response.
+   */
   put&lt;T&gt;(path: string, body: unknown) {
     return this.http.put&lt;T&gt;(&#x60;${this.baseUrl}${path}&#x60;, body);
   }
+  /**
+   * Deletes the specified resource.
+   * @param path Target API resource.
+   * @returns Observable that completes after the API responds.
+   */
   delete&lt;T&gt;(path: string) {
     return this.http.delete&lt;T&gt;(&#x60;${this.baseUrl}${path}&#x60;);
   }

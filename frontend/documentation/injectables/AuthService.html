@@ -148,6 +148,13 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Manages account access and exposes the active browser session as Angular signals.</p>
+
+            </p>
 
 
         <section data-compodoc="block-metadata">
@@ -305,14 +312,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="40"
-                                    class="link-to-prism">src/app/core/services/auth.service.ts:40</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="74"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:74</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Removes the stored profile and token and resets session signals.</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
@@ -342,14 +351,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="37"
-                                    class="link-to-prism">src/app/core/services/auth.service.ts:37</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="68"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:68</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Compares the active user&#39;s role with the requested role.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -360,6 +371,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -374,6 +386,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Role to check.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -383,7 +399,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>Whether the current user holds the role.</p>
+
                             </div>
                 </td>
             </tr>
@@ -409,14 +426,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="14"
-                                    class="link-to-prism">src/app/core/services/auth.service.ts:14</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="21"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:21</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Signs in and stores the token and profile returned by the API.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -427,6 +446,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -441,6 +461,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Account login name.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>password</td>
@@ -453,6 +477,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Account password.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -462,7 +490,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>Observable of the API response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -488,19 +517,25 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="25"
-                                    class="link-to-prism">src/app/core/services/auth.service.ts:25</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="47"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:47</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Revokes the token and clears local session state.</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>Observable that completes after the operation.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -527,8 +562,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="55"
-                                    class="link-to-prism">src/app/core/services/auth.service.ts:55</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="89"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:89</a></div>
                         </td>
                     </tr>
 
@@ -564,19 +599,25 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="22"
-                                    class="link-to-prism">src/app/core/services/auth.service.ts:22</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="40"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:40</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Reloads the profile for the current session.</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>Observable of the API response.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -601,14 +642,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="19"
-                                    class="link-to-prism">src/app/core/services/auth.service.ts:19</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="33"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:33</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Requests a researcher account for administrator approval.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -619,6 +662,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -633,6 +677,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Account login name.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>display_name</td>
@@ -645,6 +693,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Name shown to other users.</p>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>password</td>
@@ -657,6 +709,10 @@
                                             </td>
 
 
+                                            <td>
+                                                    <p>Account password.</p>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -666,7 +722,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>Observable of the API response.</p>
+
                             </div>
                 </td>
             </tr>
@@ -694,8 +751,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="46"
-                                    class="link-to-prism">src/app/core/services/auth.service.ts:46</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="80"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:80</a></div>
                         </td>
                     </tr>
 
@@ -763,8 +820,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="51"
-                                    class="link-to-prism">src/app/core/services/auth.service.ts:51</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="85"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:85</a></div>
                         </td>
                     </tr>
 
@@ -830,19 +887,25 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="34"
-                                    class="link-to-prism">src/app/core/services/auth.service.ts:34</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="60"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:60</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Reads the current bearer token from browser storage.</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
 
                         </div>
+                            <div class="io-description">
+                                <p>The stored bearer token, or null.</p>
+
+                            </div>
                 </td>
             </tr>
         </tbody>
@@ -880,7 +943,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="8" class="link-to-prism">src/app/core/services/auth.service.ts:8</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="9" class="link-to-prism">src/app/core/services/auth.service.ts:9</a></div>
                         </td>
                     </tr>
 
@@ -912,7 +975,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">src/app/core/services/auth.service.ts:13</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/app/core/services/auth.service.ts:14</a></div>
                         </td>
                     </tr>
 
@@ -945,7 +1008,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="9" class="link-to-prism">src/app/core/services/auth.service.ts:9</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="10" class="link-to-prism">src/app/core/services/auth.service.ts:10</a></div>
                         </td>
                     </tr>
 
@@ -978,7 +1041,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="10" class="link-to-prism">src/app/core/services/auth.service.ts:10</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="11" class="link-to-prism">src/app/core/services/auth.service.ts:11</a></div>
                         </td>
                     </tr>
 
@@ -1010,7 +1073,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/app/core/services/auth.service.ts:12</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">src/app/core/services/auth.service.ts:13</a></div>
                         </td>
                     </tr>
 
@@ -1043,7 +1106,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="11" class="link-to-prism">src/app/core/services/auth.service.ts:11</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/app/core/services/auth.service.ts:12</a></div>
                         </td>
                     </tr>
 
@@ -1061,6 +1124,7 @@ import { Router } from &#x27;@angular/router&#x27;;
 import { catchError, tap, throwError } from &#x27;rxjs&#x27;;
 import { ApiService } from &#x27;./api.service&#x27;;
 import { AuthResponse, User } from &#x27;../../models/models&#x27;;
+/** Manages account access and exposes the active browser session as Angular signals. */
 @Injectable({ providedIn: &#x27;root&#x27; })
 export class AuthService {
   private readonly api &#x3D; inject(ApiService);
@@ -1069,17 +1133,38 @@ export class AuthService {
   private readonly userKey &#x3D; &#x27;brainage_user&#x27;;
   readonly user &#x3D; signal&lt;User | null&gt;(this.readUser());
   readonly isAuthenticated &#x3D; signal(Boolean(localStorage.getItem(this.tokenKey)));
+  /**
+   * Signs in and stores the token and profile returned by the API.
+   * @param username Account login name.
+   * @param password Account password.
+   * @returns Observable of the API response.
+   */
   login(username: string, password: string) {
     return this.api
       .post&lt;AuthResponse&gt;(&#x27;/auth/login&#x27;, { username, password })
       .pipe(tap((data) &#x3D;&gt; this.setSession(data)));
   }
+  /**
+   * Requests a researcher account for administrator approval.
+   * @param username Account login name.
+   * @param display_name Name shown to other users.
+   * @param password Account password.
+   * @returns Observable of the API response.
+   */
   register(username: string, display_name: string, password: string) {
     return this.api.post&lt;{ data: User }&gt;(&#x27;/auth/register&#x27;, { username, display_name, password });
   }
+  /**
+   * Reloads the profile for the current session.
+   * @returns Observable of the API response.
+   */
   refreshProfile() {
     return this.api.get&lt;{ data: User }&gt;(&#x27;/auth/me&#x27;).pipe(tap(({ data }) &#x3D;&gt; this.setUser(data)));
   }
+  /**
+   * Revokes the token and clears local session state.
+   * @returns Observable that completes after the operation.
+   */
   logout() {
     return this.api.post&lt;void&gt;(&#x27;/auth/logout&#x27;, {}).pipe(
       tap(() &#x3D;&gt; this.clearSession()),
@@ -1089,12 +1174,24 @@ export class AuthService {
       }),
     );
   }
+  /**
+   * Reads the current bearer token from browser storage.
+   * @returns The stored bearer token, or null.
+   */
   token() {
     return localStorage.getItem(this.tokenKey);
   }
+  /**
+   * Compares the active user&#x27;s role with the requested role.
+   * @param role Role to check.
+   * @returns Whether the current user holds the role.
+   */
   hasRole(role: string) {
     return this.user()?.role &#x3D;&#x3D;&#x3D; role;
   }
+  /**
+   * Removes the stored profile and token and resets session signals.
+   */
   clearSession() {
     localStorage.removeItem(this.tokenKey);
     localStorage.removeItem(this.userKey);
